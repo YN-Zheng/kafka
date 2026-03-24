@@ -20,7 +20,8 @@ import java.nio.charset.StandardCharsets
 
 buildscript {
   repositories {
-    mavenCentral()
+    maven { url 'https://maven.aliyun.com/repository/public/' }
+    maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
   }
   apply from: "$rootDir/gradle/dependencies.gradle"
 
@@ -129,7 +130,8 @@ ext {
 allprojects {
 
   repositories {
-    mavenCentral()
+    maven { url 'https://maven.aliyun.com/repository/public/' }
+    maven { url 'https://maven.aliyun.com/repository/gradle-plugin/' }
   }
 
   dependencyUpdates {
@@ -993,7 +995,7 @@ project(':core') {
     testImplementation libs.apachedsMavibotPartition
     testImplementation libs.apachedsJdbmPartition
     testImplementation libs.junitJupiter
-    testImplementation libs.slf4jReload4j
+    implementation libs.slf4jReload4j
     testImplementation libs.caffeine
 
     testRuntimeOnly libs.junitPlatformLanucher
